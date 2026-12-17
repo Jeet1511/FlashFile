@@ -1,30 +1,334 @@
-@font-face{font-family:HandoffMono;src:url('/fonts/geist-mono.woff2') format('woff2');font-display:swap;font-weight:500}
-.handoff-home{--handoff-bg:#171611;--handoff-ink:#fff4da;--handoff-muted:#d0c5a9;--handoff-yellow:#f4bc54;--handoff-border:#5f543c;background:var(--handoff-bg);color:var(--handoff-ink);min-height:100vh}
-.handoff-wrap{width:min(100% - 3rem,70rem);margin-inline:auto}
-.handoff-home a:focus-visible,.handoff-home button:focus-visible,.handoff-home input:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.handoff-skip{position:absolute;top:.75rem;left:1rem;transform:translateY(-180%);z-index:5;background:white;color:black;padding:.6rem 1rem}.handoff-skip:focus{transform:none}
-.handoff-nav,.handoff-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--handoff-border)}
-.handoff-nav a,.handoff-foot a,.handoff-jump{display:inline-flex;gap:.5rem;align-items:center;color:inherit;text-underline-offset:.24em}.handoff-brand{font-size:1.15rem;font-weight:750;text-decoration:none}.handoff-brand svg{color:var(--handoff-yellow)}.handoff-nav-link,.handoff-foot{font-size:.9rem}
-.handoff-intro{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(2rem,7vw,6rem);padding:clamp(2.8rem,6vw,6rem) 0 3.7rem}
-.handoff-label,.handoff-tag figcaption,.handoff-ticket-foot{font:500 .76rem/1.4 HandoffMono,monospace;text-transform:uppercase;letter-spacing:.08em}
-.handoff-label{color:var(--handoff-yellow);margin:0 0 .8rem}
-.handoff-intro h1{font:850 clamp(4rem,9.4vw,9rem)/.87 system-ui,sans-serif;letter-spacing:-.07em;max-width:9ch;margin:0}
-.handoff-lead{color:var(--handoff-muted);font-size:clamp(1.06rem,2vw,1.28rem);max-width:32ch;margin:1.2rem 0 1.45rem}
-.handoff-jump{font-weight:700;text-decoration:underline;color:var(--handoff-yellow)}
-.handoff-tag{background:var(--handoff-yellow);color:#211a0b;margin:0;box-shadow:9px 10px #7e5c29;padding:clamp(1.1rem,3vw,1.9rem);transform:rotate(-3deg);transition:transform .3s ease}
-.handoff-tag:hover{transform:rotate(0)}
-.handoff-tag figcaption,.handoff-ticket-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-.handoff-ticket-name{font:700 clamp(1rem,2vw,1.36rem)/1.2 system-ui,sans-serif;padding:.95rem 0 .35rem}
-.handoff-ticket-code{font:500 clamp(2rem,6.7vw,5.4rem)/1.1 HandoffMono,monospace;letter-spacing:-.065em;padding-bottom:.72rem}
-.handoff-ticket-foot{border-top:1px dashed #694d1d;padding-top:.65rem}
-.handoff-transfer{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;scroll-margin:1rem}
-.handoff-panel{padding:clamp(1rem,3vw,1.75rem);border:1px solid var(--handoff-border);background:#232015;min-width:0}
-.handoff-panel h2{font:700 clamp(1.4rem,3vw,2.15rem)/1.1 system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 1rem}
-.handoff-panel .code-access,.handoff-panel .drop-zone{border-color:var(--handoff-border)}
-.handoff-panel .btn-primary,.handoff-panel .btn-accent{background:var(--handoff-yellow);color:#211a0b}
-.handoff-panel .drop-text,.handoff-panel .detail-value,.handoff-panel .code-value-large{color:var(--handoff-ink)}
-.handoff-foot{border-bottom:0;border-top:1px solid var(--handoff-border);margin-top:2.5rem;color:var(--handoff-muted)}
-@media(max-width:780px){.handoff-intro,.handoff-transfer{grid-template-columns:1fr}.handoff-tag{width:min(100% - .4rem,24rem);transform:rotate(-2deg);margin:.15rem 0 0 .2rem}.handoff-intro{gap:2rem}}
-@media(max-width:410px){.handoff-wrap{width:calc(100% - 2rem)}.handoff-foot{flex-direction:column;align-items:flex-start}.handoff-nav-link{font-size:.82rem}}
-@media(prefers-reduced-motion:reduce){.handoff-tag{transition:none}.handoff-tag:hover{transform:rotate(-3deg)}}
-.handoff-browse{display:grid;justify-items:center;gap:.42rem;margin:auto;background:none;border:0;color:var(--handoff-ink);font:inherit;padding:.85rem;cursor:pointer}.handoff-browse svg{color:var(--handoff-yellow)}.handoff-browse span,.handoff-code-hint{color:var(--handoff-muted);font-size:.87rem}.handoff-code-hint,.handoff-file-meta{margin:.25rem 0}.handoff-file-meta{overflow-wrap:anywhere}
+@font-face {
+  font-family: Buzz;
+  src: url('/fonts/bricolage-grotesque.woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Pin;
+  src: url('/fonts/geist-mono.woff2');
+  font-display: swap;
+}
+.hive {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 5%;
+  background:
+    radial-gradient(ellipse at 50% 110%, #ffdc64, transparent 64%),
+    radial-gradient(#e1bf6150 1px, transparent 1px) 0 0/20px 20px,
+    #fffae9;
+  color: #241e14;
+  font:
+    500 16px/1.5 Buzz,
+    sans-serif;
+  --text-primary: #211d17;
+  --text-secondary: #645f54;
+  --text-muted: #645f54;
+  --accent-1: #9c5700;
+  --accent-2: #412e11;
+  --border-color: #e4ddce;
+  --accent-gradient: #ffcd32;
+  --bg-glass: #fdf9f0;
+  --bg-card: #fffcf5;
+}
+.hive header,
+.hive footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1320px, 100%);
+  padding-block: 26px;
+}
+.hive footer {
+  justify-content: center;
+  font-size: 14px;
+}
+.hive a,
+.switcher button,
+.handoff-browse {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hive a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.hive header a:last-child {
+  padding: 10px 17px;
+  border: 1px solid #33261133;
+  border-radius: 100px;
+  background: #fff9;
+}
+.hive-mark {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.hive-mark svg {
+  background: #ffcc35;
+  border-radius: 50%;
+  padding: 2px;
+}
+.hive main {
+  width: 100%;
+  margin: auto;
+  text-align: center;
+  padding-block: 3vh;
+}
+.hive h1 {
+  font:
+    800 clamp(46px, 5.8vw, 92px)/0.99 Buzz,
+    sans-serif;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+.hive em {
+  font-style: normal;
+  display: inline-block;
+  background: linear-gradient(#ffcc35 0 0) 0 88%/100% 0.22em no-repeat;
+}
+.hive main > p {
+  font-size: clamp(17px, 1.45vw, 21px);
+  margin: 16px auto 0;
+  max-width: 44ch;
+  color: #514625;
+  text-wrap: balance;
+}
+.dispatch {
+  position: relative;
+  isolation: isolate;
+  margin: 50px auto 0;
+  width: min(100%, 550px);
+  border-radius: 36px;
+  background: white;
+  box-shadow:
+    0 28px 55px -22px #a2660052,
+    0 4px 10px #a2660010;
+  outline: 1px solid #39250a0b;
+  padding: 18px;
+}
+.flight {
+  position: absolute;
+  width: 42%;
+  left: 93%;
+  top: -24%;
+  z-index: -1;
+  pointer-events: none;
+  transform-origin: 20% 60%;
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flight img {
+  width: 100%;
+  height: auto;
+  transform: rotate(7deg);
+  animation: float-bee 4.6s ease-in-out infinite;
+}
+.hive[data-mode='receive'] .flight {
+  transform: translateX(-245%) scaleX(-1) rotate(-6deg);
+}
+@keyframes float-bee {
+  50% {
+    transform: translateY(-15px) rotate(-1deg);
+  }
+}
+.switcher {
+  position: relative;
+  border-radius: 50px;
+  background: #f3f1eb;
+  padding: 5px;
+  display: flex;
+}
+.switcher:before {
+  content: '';
+  position: absolute;
+  inset: 5px 50% 5px 5px;
+  border-radius: 50px;
+  background: #231e16;
+  transition: transform 0.36s cubic-bezier(0.2, 0.85, 0.18, 1);
+}
+[data-mode='receive'] .switcher:before {
+  transform: translateX(100%);
+}
+.switcher button {
+  width: 50%;
+  font: 650 17px Buzz;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  justify-content: center;
+  height: 48px;
+  transition: color 0.25s;
+}
+.switcher button[aria-pressed='true'] {
+  color: white;
+}
+.transfer:not([hidden]) {
+  animation: present 0.36s ease-out;
+}
+@keyframes present {
+  from {
+    transform: translateY(8px);
+    opacity: 0.4;
+  }
+}
+.hive .drop-zone,
+.hive .code-access {
+  background: #fffcf5;
+  color: inherit;
+  border: 2px dashed #dec68d;
+  border-radius: 23px;
+  margin-top: 16px;
+  display: grid;
+  place-items: center;
+  min-height: 245px;
+  padding: 10px;
+  cursor: auto;
+}
+.hive .drop-zone.dragging {
+  border-color: #976506;
+  background: #fff2bc;
+  transform: scale(0.98);
+}
+.handoff-browse {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  color: #645f54;
+}
+.handoff-browse strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  color: #241e14;
+}
+.handoff-browse svg {
+  background: #ffcf3e;
+  color: #251b09;
+  border-radius: 21px;
+  width: 64px;
+  height: 64px;
+  padding: 16px;
+  margin-bottom: 7px;
+  box-shadow: 0 6px 0 #ebae18;
+  transition: transform 0.26s;
+}
+.handoff-browse:hover svg {
+  transform: translateY(-5px) rotate(-5deg);
+}
+.hive :focus-visible {
+  outline: 3px solid #974500;
+  outline-offset: 3px;
+}
+.hive .code-form {
+  width: min(380px, 100%);
+  gap: 10px;
+}
+.hive .code-input {
+  font:
+    500 19px Pin,
+    monospace;
+  text-transform: none;
+  background: white;
+  color: inherit;
+  letter-spacing: 0.08em;
+}
+.hive .btn {
+  background: #ffce3d;
+  color: #221e17;
+  border-radius: 40px;
+}
+.hive .upload-result {
+  overflow-wrap: anywhere;
+  background: white;
+  color: #252017;
+  padding: 15px 0;
+}
+.hive .code-value-large {
+  font:
+    500 30px Pin,
+    monospace;
+  color: #211d17;
+  -webkit-text-fill-color: currentColor;
+  text-transform: none;
+}
+.hive main > .access-note,
+.handoff-code-hint {
+  font-size: 14px;
+  max-width: 60ch;
+}
+.hive .error-message {
+  color: #942522;
+  text-align: left;
+}
+@media (max-width: 1050px) {
+  .dispatch {
+    margin-top: 86px;
+  }
+  .flight {
+    width: 27%;
+    left: 83%;
+    top: -96px;
+  }
+  .hive[data-mode='receive'] .flight {
+    transform: translateX(-250%) scaleX(-1);
+  }
+}
+@media (max-width: 640px) {
+  .hive header {
+    padding-block: 18px;
+  }
+  .hive header a:last-child {
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+  .hive-mark {
+    font-size: 22px;
+  }
+  .hive main {
+    padding-top: 28px;
+  }
+  .dispatch {
+    margin-top: 90px;
+    border-radius: 28px;
+    padding: 12px;
+  }
+  .flight {
+    top: -85px;
+    left: calc(100% - 114px);
+    transform-origin: center;
+    width: 114px;
+  }
+  .hive[data-mode='receive'] .flight {
+    transform: translateX(calc(114px - min(90vw, 550px))) scaleX(-1);
+  }
+  .hive .drop-zone {
+    min-height: 210px;
+  }
+  .hive .code-input {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .hive .code-form {
+    min-width: 0;
+  }
+  .hive .code-access {
+    grid-template-columns: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hive *,
+  .hive :before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
