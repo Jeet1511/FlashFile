@@ -1,41 +1,19 @@
-version: '3.8'
-
 services:
-  mongo:
-    image: mongo:7
-    container_name: mask-bee-mongo
-    ports:
-      - '27017:27017'
-    volumes:
-      - mongo-data:/data/db
-    restart: unless-stopped
-
-  server:
-    build: ./server
-    container_name: mask-bee-server
-    ports:
-      - '5000:5000'
+  postgres:
+    image: postgres:17
     environment:
-      - PORT=5000
-      - MONGO_URI=mongodb://mongo:27017/flashfile
-      - FILE_TTL_HOURS=24
-      - MAX_FILE_SIZE_MB=50
-      - CLIENT_URL=http://localhost:5173
-    depends_on:
-      - mongo
-    volumes:
-      - uploads:/app/uploads
-    restart: unless-stopped
-
-  client:
-    build: ./client
-    container_name: mask-bee-client
+      POSTGRES_USER: maskbee
+      POSTGRES_PASSWORD: maskbee-local
+      POSTGRES_DB: maskbee
     ports:
-      - '5173:5173'
-    depends_on:
-      - server
-    restart: unless-stopped
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U maskbee -d maskbee']
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
-  mongo-data:
-  uploads:
+  postgres-data:

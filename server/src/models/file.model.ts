@@ -21,13 +21,13 @@ export const FileModel = {
         mimeType: string;
         code: string;
         expiresAt: Date;
-        ipHash: string;
+        sessionHash: string;
     }): Promise<IFile> {
         const result = await pool.query(
             `INSERT INTO files (original_name, stored_name, size, mime_type, code, expires_at, ip_hash)
        VALUES ($1, $2, $3, $4, $5, $6, $7)
        RETURNING *`,
-            [data.originalName, data.storedName, data.size, data.mimeType, data.code, data.expiresAt, data.ipHash]
+            [data.originalName, data.storedName, data.size, data.mimeType, data.code, data.expiresAt, data.sessionHash]
         );
         return result.rows[0];
     },
@@ -40,10 +40,10 @@ export const FileModel = {
         return result.rows[0] || null;
     },
 
-    async findByIpHash(ipHash: string): Promise<IFile[]> {
+    async findBySessionHash(sessionHash: string): Promise<IFile[]> {
         const result = await pool.query(
-            'SELECT * FROM files WHERE ip_hash = $1 ORDER BY uploaded_at DESC',
-            [ipHash]
+            'SELECT * FROM files WHERE ip_hash = $1 AND expires_at > NOW() ORDER BY uploaded_at DESC',
+            [sessionHash]
         );
         return result.rows;
     },

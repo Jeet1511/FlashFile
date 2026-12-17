@@ -1,133 +1,48 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Upload, KeyRound, Shield, Clock, QrCode, ArrowRight, Github, Instagram, LayoutDashboard } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowUpRight, LayoutDashboard, Paperclip } from 'lucide-react';
 import Bee from '../components/Bee';
 import UploadForm from '../components/UploadForm';
 import CodeAccess from '../components/CodeAccess';
+import './home.css';
 
-const Home: React.FC = () => {
+export default function Home() {
     return (
-        <div className="page home-page">
-            <nav className="top-nav">
-                <Link to="/" className="nav-brand">
-                    <Bee size={20} className="icon-bee-buzz" />
-                    Mask Bee
-                </Link>
-                <Link to="/dashboard" className="btn btn-secondary btn-sm">
-                    <LayoutDashboard size={16} />
-                    Dashboard
-                </Link>
-            </nav>
-
-            <section className="hero">
-                <div className="hero-glow"></div>
-                <div className="hero-content">
-                    <div className="hero-badge">
-                        <Bee size={14} className="icon-bee-buzz" />
-                        Instant File Sharing
+        <div className="handoff-home">
+            <a className="handoff-skip" href="#handoff-main">Skip to content</a>
+            <header className="handoff-wrap handoff-nav">
+                <Link to="/" className="handoff-brand"><Bee size={22} /> Mask Bee</Link>
+                <Link to="/dashboard" className="handoff-nav-link"><LayoutDashboard size={15} aria-hidden="true" /> My uploads</Link>
+            </header>
+            <main className="handoff-wrap" id="handoff-main">
+                <section className="handoff-intro" aria-labelledby="handoff-title">
+                    <div>
+                        <p className="handoff-label">Temporary file sharing</p>
+                        <h1 id="handoff-title">Pass the file.</h1>
+                        <p className="handoff-lead">Send a file with a short code or QR. Anyone with the code can download it until it expires.</p>
+                        <a className="handoff-jump" href="#transfer">Make a transfer <ArrowDown size={17} aria-hidden="true" /></a>
                     </div>
-                    <h1 className="hero-title">
-                        Share files with <span className="gradient-text">Mask Bee</span>
-                    </h1>
-                    <p className="hero-subtitle">
-                        Upload any file, get a short code & QR. No sign-up, no hassle.
-                        Files expire automatically.
-                    </p>
-                </div>
-            </section>
-
-            <section className="main-section">
-                <div className="two-col">
-                    <div className="col col-upload">
-                        <div className="section-label">
-                            <Upload size={18} className="icon-float" />
-                            Upload a file
-                        </div>
+                    <figure className="handoff-tag">
+                        <figcaption><span>Example transfer</span><Paperclip size={19} aria-hidden="true" /></figcaption>
+                        <div className="handoff-ticket-name">field-notes.pdf</div>
+                        <div className="handoff-ticket-code" aria-label="Example code, 7 K M P 4 R">7KMP4R</div>
+                        <div className="handoff-ticket-foot"><span>Share by code or QR</span><ArrowDownRight size={19} aria-hidden="true" /></div>
+                    </figure>
+                </section>
+                <section className="handoff-transfer" id="transfer" aria-label="Transfer a file">
+                    <div className="handoff-panel">
+                        <h2>Send a file</h2>
                         <UploadForm />
                     </div>
-                    <div className="col col-access">
-                        <div className="section-label">
-                            <KeyRound size={18} className="icon-float" />
-                            Access a file
-                        </div>
+                    <div className="handoff-panel">
+                        <h2>Pick up a file</h2>
                         <CodeAccess />
                     </div>
-                </div>
-            </section>
-
-            <section className="features">
-                <div className="feature-grid">
-                    <div className="feature-card">
-                        <div className="feature-icon-wrapper">
-                            <Shield size={28} className="icon-breathe" />
-                        </div>
-                        <h3>Privacy First</h3>
-                        <p>No accounts needed. Files are tied to your session via hashed IP.</p>
-                    </div>
-                    <div className="feature-card">
-                        <div className="feature-icon-wrapper">
-                            <Clock size={28} className="icon-spin-slow" />
-                        </div>
-                        <h3>Auto Expire</h3>
-                        <p>Files automatically vanish after 24 hours. Clean & temporary.</p>
-                    </div>
-                    <div className="feature-card">
-                        <div className="feature-icon-wrapper">
-                            <QrCode size={28} className="icon-breathe" />
-                        </div>
-                        <h3>QR Code</h3>
-                        <p>Every upload gets a QR code. Perfect for phone-to-PC transfers.</p>
-                    </div>
-                    <div className="feature-card">
-                        <div className="feature-icon-wrapper">
-                            <Bee size={28} className="icon-bee-buzz" />
-                        </div>
-                        <h3>Lightning Fast</h3>
-                        <p>Upload and share in seconds. No waiting, no compression.</p>
-                    </div>
-                </div>
-            </section>
-
-            <footer className="footer">
-                <div className="footer-content">
-                    <div className="footer-brand-row">
-                        <Bee size={18} className="icon-bee-buzz" />
-                        <span className="footer-brand">Mask Bee</span>
-                    </div>
-                    <span className="footer-copy">Temporary file sharing. No sign-up required.</span>
-                    <div className="footer-links">
-                        <Link to="/dashboard" className="footer-link">Dashboard</Link>
-                    </div>
-                </div>
-
-                <div className="footer-creator">
-                    <span className="creator-label">Created by</span>
-                    <div className="creator-links">
-                        <a
-                            href="https://www.instagram.com/_echo.del.alma_"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="creator-link instagram-link"
-                        >
-                            <Instagram size={18} className="icon-float" />
-                            <span>@_echo.del.alma_</span>
-                            <ArrowRight size={14} className="link-arrow" />
-                        </a>
-                        <a
-                            href="https://github.com/Jeet1511"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="creator-link github-link"
-                        >
-                            <Github size={18} className="icon-float" />
-                            <span>Jeet1511</span>
-                            <ArrowRight size={14} className="link-arrow" />
-                        </a>
-                    </div>
-                </div>
+                </section>
+            </main>
+            <footer className="handoff-wrap handoff-foot">
+                <span>Mask Bee · Temporary file sharing</span>
+                <a href="https://github.com/Jeet1511/FlashFile">Source on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
             </footer>
         </div>
     );
-};
-
-export default Home;
+}

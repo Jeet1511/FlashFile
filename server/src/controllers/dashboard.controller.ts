@@ -3,9 +3,8 @@ import { FileModel } from '../models/file.model';
 
 export const getDashboard = async (req: Request, res: Response): Promise<void> => {
     try {
-        const ipHash = req.ipHash || 'unknown';
-
-        const files = await FileModel.findByIpHash(ipHash);
+        res.setHeader('Cache-Control', 'private, no-store');
+        const files = req.uploadSessionHash ? await FileModel.findBySessionHash(req.uploadSessionHash) : [];
 
         const totalFiles = files.length;
         const totalSize = files.reduce((acc, f) => acc + Number(f.size), 0);
@@ -21,7 +20,7 @@ export const getDashboard = async (req: Request, res: Response): Promise<void> =
             files: files.map((f) => ({
                 id: f.id,
                 originalName: f.original_name,
-                size: f.size,
+                size: Number(f.size),
                 mimeType: f.mime_type,
                 code: f.code,
                 uploadedAt: f.uploaded_at,

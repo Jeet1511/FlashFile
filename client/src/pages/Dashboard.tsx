@@ -50,7 +50,7 @@ const Dashboard: React.FC = () => {
             <div className="dashboard-header">
                 <h1>Your Dashboard</h1>
                 <p className="dashboard-subtitle">
-                    Files uploaded from this device. Data is session-based.
+                    Files uploaded with this browser profile.
                 </p>
             </div>
 
@@ -63,7 +63,7 @@ const Dashboard: React.FC = () => {
                 <div className="error-state">
                     <AlertTriangle size={32} className="icon-breathe" />
                     <p>{error}</p>
-                    <p className="error-hint">Make sure the server is running on port 5000.</p>
+                    <p className="error-hint">Refresh the page to try again.</p>
                 </div>
             ) : (
                 <>

@@ -1,13 +1,11 @@
 export interface FileRecord {
     id: string;
     originalName: string;
-    storedName: string;
     size: number;
     mimeType: string;
     code: string;
     uploadedAt: Date;
     expiresAt: Date;
-    ipHash: string;
     downloadCount: number;
 }
 

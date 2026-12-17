@@ -1,0 +1,30 @@
+@font-face{font-family:HandoffMono;src:url('/fonts/geist-mono.woff2') format('woff2');font-display:swap;font-weight:500}
+.handoff-home{--handoff-bg:#171611;--handoff-ink:#fff4da;--handoff-muted:#d0c5a9;--handoff-yellow:#f4bc54;--handoff-border:#5f543c;background:var(--handoff-bg);color:var(--handoff-ink);min-height:100vh}
+.handoff-wrap{width:min(100% - 3rem,70rem);margin-inline:auto}
+.handoff-home a:focus-visible,.handoff-home button:focus-visible,.handoff-home input:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.handoff-skip{position:absolute;top:.75rem;left:1rem;transform:translateY(-180%);z-index:5;background:white;color:black;padding:.6rem 1rem}.handoff-skip:focus{transform:none}
+.handoff-nav,.handoff-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--handoff-border)}
+.handoff-nav a,.handoff-foot a,.handoff-jump{display:inline-flex;gap:.5rem;align-items:center;color:inherit;text-underline-offset:.24em}.handoff-brand{font-size:1.15rem;font-weight:750;text-decoration:none}.handoff-brand svg{color:var(--handoff-yellow)}.handoff-nav-link,.handoff-foot{font-size:.9rem}
+.handoff-intro{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(2rem,7vw,6rem);padding:clamp(2.8rem,6vw,6rem) 0 3.7rem}
+.handoff-label,.handoff-tag figcaption,.handoff-ticket-foot{font:500 .76rem/1.4 HandoffMono,monospace;text-transform:uppercase;letter-spacing:.08em}
+.handoff-label{color:var(--handoff-yellow);margin:0 0 .8rem}
+.handoff-intro h1{font:850 clamp(4rem,9.4vw,9rem)/.87 system-ui,sans-serif;letter-spacing:-.07em;max-width:9ch;margin:0}
+.handoff-lead{color:var(--handoff-muted);font-size:clamp(1.06rem,2vw,1.28rem);max-width:32ch;margin:1.2rem 0 1.45rem}
+.handoff-jump{font-weight:700;text-decoration:underline;color:var(--handoff-yellow)}
+.handoff-tag{background:var(--handoff-yellow);color:#211a0b;margin:0;box-shadow:9px 10px #7e5c29;padding:clamp(1.1rem,3vw,1.9rem);transform:rotate(-3deg);transition:transform .3s ease}
+.handoff-tag:hover{transform:rotate(0)}
+.handoff-tag figcaption,.handoff-ticket-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.handoff-ticket-name{font:700 clamp(1rem,2vw,1.36rem)/1.2 system-ui,sans-serif;padding:.95rem 0 .35rem}
+.handoff-ticket-code{font:500 clamp(2rem,6.7vw,5.4rem)/1.1 HandoffMono,monospace;letter-spacing:-.065em;padding-bottom:.72rem}
+.handoff-ticket-foot{border-top:1px dashed #694d1d;padding-top:.65rem}
+.handoff-transfer{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;scroll-margin:1rem}
+.handoff-panel{padding:clamp(1rem,3vw,1.75rem);border:1px solid var(--handoff-border);background:#232015;min-width:0}
+.handoff-panel h2{font:700 clamp(1.4rem,3vw,2.15rem)/1.1 system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 1rem}
+.handoff-panel .code-access,.handoff-panel .drop-zone{border-color:var(--handoff-border)}
+.handoff-panel .btn-primary,.handoff-panel .btn-accent{background:var(--handoff-yellow);color:#211a0b}
+.handoff-panel .drop-text,.handoff-panel .detail-value,.handoff-panel .code-value-large{color:var(--handoff-ink)}
+.handoff-foot{border-bottom:0;border-top:1px solid var(--handoff-border);margin-top:2.5rem;color:var(--handoff-muted)}
+@media(max-width:780px){.handoff-intro,.handoff-transfer{grid-template-columns:1fr}.handoff-tag{width:min(100% - .4rem,24rem);transform:rotate(-2deg);margin:.15rem 0 0 .2rem}.handoff-intro{gap:2rem}}
+@media(max-width:410px){.handoff-wrap{width:calc(100% - 2rem)}.handoff-foot{flex-direction:column;align-items:flex-start}.handoff-nav-link{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.handoff-tag{transition:none}.handoff-tag:hover{transform:rotate(-3deg)}}
+.handoff-browse{display:grid;justify-items:center;gap:.42rem;margin:auto;background:none;border:0;color:var(--handoff-ink);font:inherit;padding:.85rem;cursor:pointer}.handoff-browse svg{color:var(--handoff-yellow)}.handoff-browse span,.handoff-code-hint{color:var(--handoff-muted);font-size:.87rem}.handoff-code-hint,.handoff-file-meta{margin:.25rem 0}.handoff-file-meta{overflow-wrap:anywhere}

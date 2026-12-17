@@ -1,5 +1,6 @@
 {
     "rewrites": [
+        { "source": "/api/:path*", "destination": "https://flashfile.onrender.com/api/:path*" },
         {
             "source": "/(.*)",
             "destination": "/index.html"

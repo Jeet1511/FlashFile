@@ -1,180 +1,90 @@
-import React, { useState, useRef, useCallback } from 'react';
+import { useRef, useState, type DragEvent } from 'react';
+import { CheckCircle, Copy, Loader, Upload } from 'lucide-react';
 import { uploadFile } from '../api';
-import { CheckCircle, Copy, Upload, Loader } from 'lucide-react';
-import Bee from './Bee';
 import QRView from './QRView';
 
-const UploadForm: React.FC = () => {
-    const [isDragging, setIsDragging] = useState(false);
-    const [isUploading, setIsUploading] = useState(false);
-    const [progress, setProgress] = useState(0);
-    const [result, setResult] = useState<any>(null);
-    const [error, setError] = useState<string | null>(null);
-    const [copied, setCopied] = useState(false);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+type UploadResult = {
+    originalName: string;
+    code: string;
+    qrCode: string;
+    expiresAt: string;
+};
 
-    const handleUpload = async (file: File) => {
-        setIsUploading(true);
-        setProgress(0);
-        setError(null);
-        setResult(null);
+export default function UploadForm() {
+    const input = useRef<HTMLInputElement>(null);
+    const pending = useRef(false);
+    const [dragging, setDragging] = useState(false);
+    const [uploading, setUploading] = useState(false);
+    const [result, setResult] = useState<UploadResult | null>(null);
+    const [error, setError] = useState('');
+    const [copyStatus, setCopyStatus] = useState('');
 
-        const progressInterval = setInterval(() => {
-            setProgress((prev) => Math.min(prev + Math.random() * 15, 90));
-        }, 200);
-
+    async function send(file?: File) {
+        if (!file || pending.current) return;
+        pending.current = true;
+        setUploading(true);
+        setError('');
         try {
             const data = await uploadFile(file);
-            clearInterval(progressInterval);
-            setProgress(100);
             setResult(data.file);
-        } catch (err: any) {
-            clearInterval(progressInterval);
-            setError(err.message || 'Upload failed');
+        } catch (failure) {
+            setError(failure instanceof Error ? failure.message : 'Upload failed.');
         } finally {
-            setIsUploading(false);
+            pending.current = false;
+            setUploading(false);
         }
-    };
+    }
 
-    const handleDrop = useCallback((e: React.DragEvent) => {
-        e.preventDefault();
-        setIsDragging(false);
-        const file = e.dataTransfer.files[0];
-        if (file) handleUpload(file);
-    }, []);
+    function handleDrop(event: DragEvent) {
+        event.preventDefault();
+        setDragging(false);
+        void send(event.dataTransfer.files[0]);
+    }
 
-    const handleDragOver = useCallback((e: React.DragEvent) => {
-        e.preventDefault();
-        setIsDragging(true);
-    }, []);
-
-    const handleDragLeave = useCallback(() => {
-        setIsDragging(false);
-    }, []);
-
-    const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (file) handleUpload(file);
-    };
-
-    const formatSize = (bytes: number) => {
-        if (bytes < 1024) return bytes + ' B';
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-    };
-
-    const handleCopy = () => {
-        navigator.clipboard.writeText(result.code);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
-
-    const resetForm = () => {
-        setResult(null);
-        setError(null);
-        setProgress(0);
-        setCopied(false);
-        if (fileInputRef.current) fileInputRef.current.value = '';
-    };
+    async function copyCode(code: string) {
+        try {
+            await navigator.clipboard.writeText(code);
+            setCopyStatus('Code copied.');
+        } catch {
+            setCopyStatus('Select the code above to copy it.');
+        }
+    }
 
     if (result) {
         return (
             <div className="upload-result">
-                <div className="result-header">
-                    <div className="success-icon">
-                        <CheckCircle size={28} className="icon-scale-in" />
-                    </div>
-                    <h3>File Uploaded Successfully!</h3>
-                </div>
-
-                <div className="result-details">
-                    <div className="detail-row">
-                        <span className="detail-label">File</span>
-                        <span className="detail-value">{result.originalName}</span>
-                    </div>
-                    <div className="detail-row">
-                        <span className="detail-label">Size</span>
-                        <span className="detail-value">{formatSize(result.size)}</span>
-                    </div>
-                    <div className="detail-row">
-                        <span className="detail-label">Expires</span>
-                        <span className="detail-value">
-                            {new Date(result.expiresAt).toLocaleString()}
-                        </span>
-                    </div>
-                </div>
-
+                <div className="result-header" role="status"><CheckCircle size={25} aria-hidden="true" /><h3>File ready to share</h3></div>
+                <p className="handoff-file-meta">{result.originalName}<br />Available until {new Date(result.expiresAt).toLocaleString()}.</p>
                 <div className="access-code-display">
-                    <span className="code-label">Access Code</span>
+                    <span className="code-label">Access code</span>
                     <div className="code-value-large">{result.code}</div>
-                    <button
-                        className="btn btn-secondary btn-sm"
-                        onClick={handleCopy}
-                    >
-                        <Copy size={14} />
-                        {copied ? 'Copied!' : 'Copy Code'}
-                    </button>
+                    <button type="button" className="btn btn-secondary btn-sm" onClick={() => void copyCode(result.code)}><Copy size={14} aria-hidden="true" /> Copy code</button>
+                    <span role="status">{copyStatus}</span>
                 </div>
-
                 <QRView qrCode={result.qrCode} code={result.code} />
-
-                <button className="btn btn-primary" onClick={resetForm}>
-                    <Bee size={16} className="icon-bee-buzz" />
-                    Upload Another File
-                </button>
+                <button type="button" className="btn btn-primary" onClick={() => { setCopyStatus(''); setResult(null); }}>Upload another file</button>
             </div>
         );
     }
 
     return (
         <div className="upload-form">
-            <div
-                className={`drop-zone ${isDragging ? 'dragging' : ''} ${isUploading ? 'uploading' : ''}`}
-                onDrop={handleDrop}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onClick={() => !isUploading && fileInputRef.current?.click()}
-            >
-                <input
-                    ref={fileInputRef}
-                    type="file"
-                    onChange={handleFileSelect}
-                    style={{ display: 'none' }}
-                />
-
-                {isUploading ? (
-                    <div className="upload-progress">
-                        <Loader size={32} className="icon-spin" />
-                        <p>Uploading...</p>
-                        <div className="progress-bar">
-                            <div
-                                className="progress-fill"
-                                style={{ width: `${progress}%` }}
-                            ></div>
-                        </div>
-                        <span className="progress-text">{Math.round(progress)}%</span>
-                    </div>
+            <input ref={input} type="file" aria-label="File to upload" hidden onChange={event => {
+                void send(event.currentTarget.files?.[0]);
+                event.currentTarget.value = '';
+            }} />
+            <div className={`drop-zone ${dragging ? 'dragging' : ''}`}
+                onDrop={handleDrop} onDragOver={event => { event.preventDefault(); setDragging(true); }}
+                onDragLeave={() => setDragging(false)}>
+                {uploading ? (
+                    <div className="upload-progress" role="status"><Loader size={28} className="icon-spin" aria-hidden="true" /><p>Uploading file…</p></div>
                 ) : (
-                    <div className="drop-content">
-                        <div className="drop-icon">
-                            <Upload size={48} className="icon-float" />
-                        </div>
-                        <p className="drop-text">
-                            <strong>Drop your file here</strong> or click to browse
-                        </p>
-                        <span className="drop-hint">Max 50 MB • Any file type</span>
-                    </div>
+                    <button type="button" className="handoff-browse" onClick={() => input.current?.click()}>
+                        <Upload size={28} aria-hidden="true" /><strong>Choose a file</strong><span>Or drag a file here</span>
+                    </button>
                 )}
             </div>
-
-            {error && (
-                <div className="error-message">
-                    <span>{error}</span>
-                    <button onClick={() => setError(null)}>✕</button>
-                </div>
-            )}
+            {error && <p className="error-message" role="alert">{error}</p>}
         </div>
     );
-};
-
-export default UploadForm;
+}

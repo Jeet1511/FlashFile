@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { env } from './config/env';
-import { ipHashMiddleware } from './middlewares/ipHash.middleware';
+import { uploadSessionMiddleware } from './middlewares/upload-session.middleware';
 import uploadRoutes from './routes/upload.routes';
 import fileRoutes from './routes/file.routes';
 import dashboardRoutes from './routes/dashboard.routes';
@@ -19,7 +19,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(ipHashMiddleware);
+app.use(uploadSessionMiddleware);
 
 // Routes
 app.use('/api/upload', uploadRoutes);

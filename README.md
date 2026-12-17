@@ -1,104 +1,25 @@
-# 🐝 Mask Bee
+# Mask Bee
 
-Temporary file sharing platform. Upload any file, get a **short code** and **QR code**. Anyone with the code can download it. Files auto-expire.
+![Mask Bee landing page](./docs/portfolio-preview.webp)
 
-## Features
+Mask Bee shares temporary files by short code or QR. Upload a file, pass the code to someone else, and they can download the file until it expires. The default limit is 50 MB and the default expiry is 24 hours. Anyone with the code can download that file.
 
-- 📤 **Drag & drop upload** — up to 50 MB per file
-- 🔑 **6-character access code** — easy to share verbally or via text
-- 📱 **QR code** — scan to download on any device
-- ⏱️ **Auto-expiry** — files vanish after 24 hours (configurable)
-- 📊 **Dashboard** — see your uploaded files and download stats
-- 🔒 **No sign-up** — session tracked via hashed IP
+Upload history is scoped to an anonymous browser session. It uses a randomly issued token instead of a network address. Files from older versions can still be retrieved with their existing codes until expiry.
 
-## Tech Stack
+## Run locally
 
-| Layer | Tech |
-|---|---|
-| Frontend | React 18, Vite, TypeScript |
-| Backend | Express, TypeScript |
-| Database | MongoDB (Mongoose) |
-| Storage | Local disk |
+Use Node.js 22+ and PostgreSQL. `docker compose up -d postgres` starts a local database. Copy `.env.example` to `.env` at the repository root and use `postgresql://maskbee:maskbee-local@localhost:5432/maskbee` as `DATABASE_URL` for that database. Use your own credentials outside local development.
 
-## Quick Start
+Install and start each process in its own terminal.
 
-### Prerequisites
-
-- **Node.js** 18+
-- **MongoDB** running locally (or via Docker)
-
-### 1. Start MongoDB
-
-```bash
-# Option A: Docker
-docker run -d -p 27017:27017 --name mask-bee-mongo mongo:7
-
-# Option B: Local MongoDB
-mongod
+```sh
+npm ci --prefix server
+npm run dev --prefix server
 ```
 
-### 2. Install & Run Server
-
-```bash
-cd server
-npm install
-npm run dev
+```sh
+npm ci --prefix client
+npm run dev --prefix client
 ```
 
-Server starts at `http://localhost:5000`
-
-### 3. Install & Run Client
-
-```bash
-cd client
-npm install
-npm run dev
-```
-
-Client starts at `http://localhost:5173`
-
-### 4. Open the app
-
-Visit **http://localhost:5173** — upload a file and get your code!
-
-## Docker Compose (Alternative)
-
-```bash
-docker compose up
-```
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/upload` | Upload a file (multipart) |
-| `GET` | `/api/files/:code` | Get file info by code |
-| `GET` | `/api/files/:code/download` | Download file |
-| `GET` | `/api/dashboard` | Dashboard (your files) |
-| `GET` | `/api/health` | Health check |
-
-## Environment Variables
-
-| Variable | Default | Description |
-|---|---|---|
-| `PORT` | `5000` | Server port |
-| `MONGO_URI` | `mongodb://localhost:27017/flashfile` | MongoDB URI |
-| `FILE_TTL_HOURS` | `24` | File expiry time (hours) |
-| `MAX_FILE_SIZE_MB` | `50` | Max upload size |
-| `CLIENT_URL` | `http://localhost:5173` | Frontend URL (for CORS & QR) |
-
-## Project Structure
-
-```
-mask-bee/
-├── client/          # React frontend (Vite)
-├── server/          # Express backend
-├── shared/          # Shared TypeScript types
-├── .env             # Environment config
-├── docker-compose.yml
-└── README.md
-```
-
-## License
-
-MIT
+Open `http://localhost:5173`. The Vite proxy sends API traffic to port 5000. The Vercel configuration proxies the production backend through `/api`. For other deployment topologies, configure the proxy or set `VITE_API_URL` to the full API base and `CLIENT_URL` to the actual client address. The backend uses PostgreSQL for metadata and disk for files. A hosted instance needs persistent file storage if uploads must survive a restart.

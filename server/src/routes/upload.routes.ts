@@ -21,5 +21,12 @@ const upload = multer({
 });
 
 router.post('/', upload.single('file'), uploadFile);
+router.use((error: Error, _req: import('express').Request, res: import('express').Response, next: import('express').NextFunction) => {
+    if (error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE') {
+        res.status(413).json({ success: false, error: `The file exceeds the ${env.MAX_FILE_SIZE_MB} MB upload limit.` });
+        return;
+    }
+    next(error);
+});
 
 export default router;
